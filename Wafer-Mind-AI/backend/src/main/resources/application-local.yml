@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/wafermind;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  flyway:
+    enabled: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+wafermind:
+  ai:
+    base-url: ${WAFERMIND_AI_BASE_URL:http://localhost:8000}
+  demo:
+    enabled: ${WAFERMIND_DEMO_DATA:true}
+  jobs:
+    equipment-risk-enabled: false
+
+logging:
+  level:
+    com.wafermind: INFO

@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: wafermind-backend
+  profiles:
+    default: local
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 20MB
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+  data:
+    redis:
+      repositories:
+        enabled: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+  health:
+    redis:
+      enabled: false
+
+wafermind:
+  jwt:
+    secret: ${WAFERMIND_JWT_SECRET:dev-only-secret-change-me-0123456789abcdef0123456789abcdef}
+    issuer: wafermind-ai
+    expiration-minutes: 480
+  ai:
+    base-url: ${WAFERMIND_AI_BASE_URL:http://localhost:8000}
+    connect-timeout-ms: 3000
+    read-timeout-ms: 15000
+    enabled: ${WAFERMIND_AI_ENABLED:true}
+  storage:
+    root: ${WAFERMIND_STORAGE_DIR:./data/uploads}
+    max-image-bytes: 15728640
+  demo:
+    enabled: ${WAFERMIND_DEMO_DATA:true}
+    admin-password: ${WAFERMIND_ADMIN_PASSWORD:ChangeMe!123}
+  cors:
+    allowed-origins: ${WAFERMIND_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:8080}
+  rate-limit:
+    enabled: true
+    requests-per-minute: 240
+    login-requests-per-minute: 10
+  jobs:
+    equipment-risk-enabled: ${WAFERMIND_JOBS_ENABLED:true}
+    equipment-risk-interval-ms: 900000

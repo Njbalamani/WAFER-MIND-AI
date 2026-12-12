@@ -1,0 +1,51 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
+# Java / Maven
+target/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+!.*/.env.example
+
+# Local runtime data
+**/data/uploads/
+**/data/*.db
+**/data/*.mv.db
+**/data/*.lock.db
+
+# Runtime artifacts
+*.pid
+*.trace.db
+*.temp.db
+
+# Coverage / reports
+coverage/
+htmlcov/
